@@ -1,0 +1,5 @@
+{
+  "connect_timeout_seconds": 25,
+  "request_timeout_seconds": 600,
+  "session_ttl_seconds": 1500
+}
