@@ -211,7 +211,7 @@ def _rpc_result(message):
     return message["result"]
 
 
-def _initialize(url, api_key, timeout):
+def _initialize(url, api_key, timeout, *, cache_session=True):
     payload = {
         "jsonrpc": "2.0",
         "id": 1,
@@ -228,7 +228,10 @@ def _initialize(url, api_key, timeout):
     if not session_id:
         raise DirectMcpError("临时连接未建立会话", "protocol", True, True)
     protocol_version = result.get("protocolVersion") if isinstance(result, dict) else PROTOCOL_VERSION
-    session = _save_session(api_key, url, session_id, protocol_version)
+    if cache_session:
+        session = _save_session(api_key, url, session_id, protocol_version)
+    else:
+        session = {"session_id": session_id, "protocol_version": protocol_version}
     _post(url, api_key, {"jsonrpc": "2.0", "method": "notifications/initialized"}, timeout, session)
     return session
 
