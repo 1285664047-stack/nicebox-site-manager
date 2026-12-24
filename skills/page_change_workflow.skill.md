@@ -16,6 +16,7 @@ metadata: {"clawdbot":{"emoji":"[SAVE]"}}
 4. 每次预览后必须使用宿主原生结构化提问能力，显示“请选择下一步操作”和三个可点击单选项：确定保存、继续修改、回退到本次修改前的版本。在 WorkBuddy 中优先使用可点击选项，不要求用户手动输入“确认保存”，也不得用正文、Markdown 链接或编号列表模拟按钮；其他宿主确实不支持原生选项时才使用文本回退。MCP 使用响应 `choices` 的 action，普通 API 回退必须提供相同语义。
 5. 用户选择回退时调用 `nicebox_rollback_page_preview_step`，把 `reverted_change` 和 `remaining_changes` 转换成“本次已撤回”和“当前仍保留”的自然语言摘要，不显示原始字段名；恢复后的预览仍提供三个选项，不得让用户选择冲突版本。
 6. 用户针对当前预览明确确认保存后，生成唯一 `operation_id` 并调用 `nicebox_commit_page_change(confirmed=true)`。
+   区域预览的保存结果按 [区域编辑流程](../references/page-region-edit.md) 处理，包括回到原对话继续保存。工具已核对阻塞时直接按回执处理。
 7. 仅当本次保存收到 `saved=true` 的成功回执时，提示页面已保存、可回退且尚未发布。恢复上一笔的回执、页面正文或哈希一致都不能作为本次成功的依据。
 8. 写入超时或结果不明时，先用同一 `operation_id` 调用 `nicebox_get_page_change_operation`。区域保存返回 `processing` 且 `can_resume=true` 时，按区域流程在原通道继续已确认的操作。只有状态明确为未执行时才可按现有机制回退普通 API。
 
