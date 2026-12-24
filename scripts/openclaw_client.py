@@ -42,11 +42,12 @@ class OpenClawError(RuntimeError):
         self.data = data
 
 
-def request(method, path, payload=None, timeout=60):
-    api_key = get_api_key()
+def request(method, path, payload=None, timeout=60, *, connection=None):
+    api_key = get_api_key() if connection is None else connection[0]
     if not api_key:
         raise OpenClawError("API 密钥未配置，请先运行 set-key.py", "API_KEY_MISSING")
-    url = get_base_url().rstrip("/") + path
+    base_url = get_base_url() if connection is None else connection[1]
+    url = base_url.rstrip("/") + path
     data = None
     headers = {
         "Authorization": api_key,

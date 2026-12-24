@@ -111,7 +111,7 @@ def init_config():
         "agent_code": "unknown",
         "agent_version": "",
         "distribution_channel": "git",
-        "skill_version": "0.4.30",
+        "skill_version": "0.4.31",
         "installation": {},
         "version_check": {},
         "site_info": _empty_site_info(),

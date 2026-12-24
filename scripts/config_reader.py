@@ -50,10 +50,10 @@ def get_api_key(fallback=''):
     return fallback
 
 
-def get_base_url():
+def get_base_url(config=None):
     """获取 API 基础 URL"""
-    config = load_config()
-    config = config or {}
+    if config is None:
+        config = load_config() or {}
     saved = str(config.get('base_url') or '').rstrip('/')
     if saved in PUBLIC_API_BASE_URLS:
         return saved

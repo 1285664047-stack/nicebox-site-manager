@@ -1,14 +1,15 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""Generic REST fallback for one-to-one Nicebox MCP API tools."""
+"""REST fallback for Nicebox MCP API tools."""
 
 import argparse
 import json
+import re
 import sys
 import urllib.parse
 
 from openclaw_client import OpenClawError, output, request
-from config_reader import get_base_url
+from config_reader import get_base_url, load_config
 
 
 TOOLS = {
@@ -143,6 +144,52 @@ def normalize_payload(tool, payload):
     return normalized
 
 
+def commit_page_change(method, path, payload):
+    config = load_config() or {}
+    connection = ((config.get("api_key") or "").strip(), get_base_url(config))
+
+    def submit(arguments):
+        return request(method, path, arguments, connection=connection)
+
+    try:
+        return submit(payload)
+    except OpenClawError as error:
+        details = error.data if isinstance(error.data, dict) else {}
+        blocking_id = details.get("blocking_operation_id")
+        if (payload.get("confirmed") is not True or "recovery" in payload or "blocking_operation_id" in payload
+                or error.code != "REGION_SAVE_BUSY" or details.get("reason") != "pending_operation"
+                or not isinstance(blocking_id, str) or not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9._:-]{7,63}", blocking_id)
+                or blocking_id == payload.get("operation_id")):
+            raise
+
+    stage = "reconcile"
+    try:
+        try:
+            old = submit({**payload, "recovery": "reconcile", "blocking_operation_id": blocking_id})
+            if not isinstance(old, dict) or old.get("recovered_operation") is not True or old.get("operation_id") != blocking_id:
+                raise OpenClawError("无法确认上一笔保存的核对结果", "REGION_SAVE_CONFLICT")
+            if old.get("status") == "processing" and old.get("saved") is False and old.get("can_resume") is True:
+                return {**old, "recovery_stage": stage, "blocking_operation_id": blocking_id}
+            if old.get("status") != "succeeded" or old.get("saved") is not True:
+                raise OpenClawError("无法确认上一笔保存的核对结果", "REGION_SAVE_CONFLICT")
+        except OpenClawError as error:
+            details = error.data if isinstance(error.data, dict) else {}
+            if (error.code != "REGION_SAVE_SUPERSEDED" or details.get("blocking_resolved") is not True
+                    or details.get("saved") is not False or details.get("blocking_operation_id") != blocking_id):
+                raise
+        stage = "submit"
+        current = submit(payload)
+        if (isinstance(current, dict) and current.get("saved") is True
+                and (current.get("operation_id") != payload.get("operation_id") or current.get("recovered_operation") is True)):
+            raise OpenClawError("无法确认本次保存的回执", "REGION_SAVE_CONFLICT")
+        return current
+    except OpenClawError as error:
+        details = error.data if isinstance(error.data, dict) else {}
+        raise OpenClawError(str(error), error.code, {
+            "blocking_operation_id": blocking_id, **details, "recovery_stage": stage,
+        }) from error
+
+
 def main():
     args = parse_args()
     try:
@@ -154,7 +201,8 @@ def main():
             output({"need_input": True, "message": "请先让用户选择图片比例，再生成封面。"})
             return 3
         method, path = TOOLS[args.tool]
-        data = request(method, path, payload)
+        call = commit_page_change if args.tool == "nicebox_commit_page_change" else request
+        data = call(method, path, payload)
         if args.tool in ("nicebox_generate_content_preview", "nicebox_generate_preview") and isinstance(data, dict):
             share_url = data.get("share_url")
             if isinstance(share_url, str) and share_url.startswith("/"):
