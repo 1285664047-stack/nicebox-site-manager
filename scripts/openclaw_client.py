@@ -19,7 +19,7 @@ if hasattr(sys.stderr, "reconfigure"):
 
 FULL_SITE_REQUIREMENT = """【整站生成要求】
 1. 生成完整企业网站，不是单独首页。导航至少包含：首页、关于我们、产品或服务、新闻资讯、联系我们；用户已指定页面时优先采用用户清单。
-2. 首页导航与正文区块必须一一对应：每个一级导航链接使用 data-type="nav"、data-nav-level="1" 和唯一 data-typeid；href 与 data-href 使用相同的英文锚点，例如 #home、#about、#products、#news、#contact。
+2. 唯一 header 内放一份独立隐藏清单 <div hidden data-nav-seeds>，位于两端导航根外。仅清单逐项写真实栏目，首页第一，父子先序，链接使用 data-type="nav"、data-nav-level="1"（子级为 2、3，不跳级）、唯一 data-typeid，href 与 data-href 使用相同英文锚点。电脑和手机分别使用 data-nav-template="bound" 与 data-nav-root="pc" 或 "mobile"，两端 nav 的 data-type 固定为 navs，data-typeid 分别为 pc-navs-1 和 mobile-navs-1，各保留一至三级动态样板，真实数据由系统填充，禁止写死实例或重复绑定导航脚本。
 3. 每个导航锚点去掉 # 后，必须存在完全同名的正文 <section id="...">。禁止使用 href="#"、javascript:、中文路径、页面占位符或指向不存在 section 的链接。
 4. 产品区必须使用 <section id="products" data-type="products">，每个产品项使用 data-type="product"；新闻区必须使用 <section id="news" data-type="newslist">，每篇文章使用 data-type="news"。
 5. 产品或服务栏目生成 6-8 条与业务一致的示例内容；新闻资讯栏目生成 6-8 条相关文章。

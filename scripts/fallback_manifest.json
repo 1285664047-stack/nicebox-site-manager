@@ -55,6 +55,7 @@
   "nicebox_preview_page_backup": "api_tool.py nicebox_preview_page_backup",
   "nicebox_commit_page_backup": "api_tool.py nicebox_commit_page_backup",
   "nicebox_get_shared_header": "api_tool.py nicebox_get_shared_header",
+  "nicebox_prepare_navigation": "api_tool.py nicebox_prepare_navigation",
   "nicebox_get_shared_footer": "api_tool.py nicebox_get_shared_footer",
   "nicebox_create_shared_section_preview": "api_tool.py nicebox_create_shared_section_preview",
   "nicebox_get_shared_section_preview": "api_tool.py nicebox_get_shared_section_preview",

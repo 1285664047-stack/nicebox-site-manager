@@ -69,6 +69,7 @@ TOOLS = {
     "nicebox_preview_page_backup": ("POST", "/site_pages/previewPageBackup"),
     "nicebox_commit_page_backup": ("POST", "/site_pages/commitPageBackup"),
     "nicebox_get_shared_header": ("GET", "/site_pages/getSharedHeader"),
+    "nicebox_prepare_navigation": ("POST", "/site_pages/prepareNavigation"),
     "nicebox_get_shared_footer": ("GET", "/site_pages/getSharedFooter"),
     "nicebox_create_shared_section_preview": ("POST", "/site_pages/createSharedSectionPreview"),
     "nicebox_get_shared_section_preview": ("GET", "/site_pages/getSharedSectionPreview"),
