@@ -113,7 +113,7 @@ Website generation shows real-time progress:
 
 调用生成接口时，必须把以下结构约束放进 `requirement`，不能只写“生成完整网站”：
 
-- 一级导航必须使用 `data-type="nav"`、`data-nav-level="1"`、唯一 `data-typeid`，并同时提供相同的 `href` 与 `data-href` 英文锚点。
+- 唯一 header 内放一份独立隐藏清单 <div hidden data-nav-seeds>，位于两端导航根外。仅清单逐项写真实栏目，首页第一，父子先序，链接使用 data-type="nav"、data-nav-level="1"（子级为 2、3，不跳级）、唯一 data-typeid，href 与 data-href 使用相同英文锚点。电脑和手机分别使用 data-nav-template="bound" 与 data-nav-root="pc" 或 "mobile"，两端 nav 的 data-type 固定为 navs，data-typeid 分别为 pc-navs-1 和 mobile-navs-1，各保留一至三级动态样板，真实数据由系统填充，禁止写死实例或重复绑定导航脚本。
 - 导航 `#home/#about/#products/#news/#contact` 必须分别对应首页中的 `<section id="home/about/products/news/contact">`；锚点去掉 `#` 后必须与 section id 完全一致。
 - 产品区使用 `data-type="products"`，产品项使用 `data-type="product"`；新闻区使用 `data-type="newslist"`，文章项使用 `data-type="news"`。
 - 所有栏目正文必须完整存在于首页相应 section，不能创建空 section，也不能只生成导航。后端正是从这些 section 截取并保存内页内容。
@@ -143,3 +143,7 @@ Website generation shows real-time progress:
 - MCP 模式每 15-30 秒查询一次原 `operation_id`；估算百分比只用于等待感知，不代表已经完成
 - Share URL is automatically generated after successful completion
 - Site info is automatically saved to `config.json` before API calls
+
+## 新建站导航自检
+
+生成 Header 时先确定栏目清单，再分别构建两端绑定根。每个根内 nav 保留一级列表，按 data-nav-list → data-nav-item → a[data-nav-link] → span[data-nav-text] 嵌套，每级一份默认项。二、三级列表分别位于上一层项内、链接外。一级链接保留 data-type="nav"。当前没有子栏目也保留空文字样板，禁止写入 data-nav-instance、选中态和运行时页面 ID。仅在隐藏清单中写真实栏目。每端独立限定样式，电脑端按需求使用 hover 或 click，手机端支持点击。参考图服从用户文字，生成后按共享头尾流程的布局用例自检。由服务端生成时只使用工具支持的字段，无法读取或验证产物时不得宣称已验证。

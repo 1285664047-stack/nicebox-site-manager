@@ -52,6 +52,7 @@ metadata: {"clawdbot":{"emoji":"[TOOL]","requires":{"file":["scripts/config.json
 | 页面预览、连续修改、保存或回退 | [page_change_workflow.skill.md](skills/page_change_workflow.skill.md) |
 | 动态组件、表单、分类组件或局部 JS | [page_dynamic_components.skill.md](skills/page_dynamic_components.skill.md) |
 | 共享 Header/Footer | [shared_sections.skill.md](skills/shared_sections.skill.md) |
+| Header、Logo、Nav 源模板、换导航风格、导航选中、经过、悬浮样式 | [共享导航规则](skills/shared_sections.skill.md) |
 | SEO/GEO 报告、检测或优化 | [seo_geo.skill.md](skills/seo_geo.skill.md) |
 | 整站发布 | [ftp_publish.skill.md](skills/ftp_publish.skill.md) |
 | 分享预览或上传图片 | [generate_share_url.skill.md](skills/generate_share_url.skill.md) 或 [upload_image.skill.md](skills/upload_image.skill.md) |

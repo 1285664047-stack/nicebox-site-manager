@@ -39,3 +39,5 @@
 - 生成草稿后、确定性校验前读取 `../references/page-edit-review.md`，只 Review 当前差异。
 
 只加载与当前任务有关的模块。规则库与运行时诊断冲突时，以当前 API 返回的 `rules_version` 和确定性校验结果为准，不得绕过校验。
+
+整页涉及 Header、Logo 或导航时先读取共享头尾修改流程。正文草稿不得覆盖共享源。仅修改外壳时保护两端导航，修改导航时先调用 nicebox_prepare_navigation，按授权范围编辑完整源模板并单独预览。
